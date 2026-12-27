@@ -1,7 +1,7 @@
 import {populateVerifiedCache,missingModelBytes} from './local-ai/optional-model-harness/cache.mjs';
 if(location.origin==='https://nikakeru-n.github.io'&&location.pathname.startsWith('/ennoki/')){
  const wrap=document.createElement('div');wrap.id='optionalPreviewPanel';
- wrap.style.cssText='position:fixed;left:8px;top:calc(env(safe-area-inset-top, 0px) + 5px);z-index:35;display:flex;align-items:flex-start;flex-direction:column;gap:3px;max-width:min(73vw, 310px);pointer-events:none';
+ wrap.style.cssText='position:fixed;left:8px;top:calc(env(safe-area-inset-top, 0px) + 87px);z-index:35;display:flex;align-items:flex-start;flex-direction:column;gap:3px;max-width:min(73vw, 310px);pointer-events:none';
  const button=document.createElement('button');button.id='optionalLocalResearch';button.type='button';
  button.style.cssText='pointer-events:auto;font:inherit;font-size:10px;line-height:1.25;padding:5px 8px;color:#353535;background:rgba(255,255,255,.80);border:1px solid #999;border-radius:5px;box-shadow:0 1px 4px #0001;cursor:pointer';
  const status=document.createElement('output');status.id='optionalLocalStatus';status.setAttribute('aria-live','polite');status.style.cssText='font-size:10px;line-height:1.25;color:#444;background:rgba(255,255,255,.85);border-radius:3px;max-width:100%;white-space:normal';
