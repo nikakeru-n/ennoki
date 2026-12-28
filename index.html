@@ -79,13 +79,14 @@ async function loadEnnoki(){
      showLoadFailure();return;
    }
    if(!response.headers.get('Content-Type')?.includes('text/html')){clearTimeout(timer);showLoadFailure();return}
-   const html=await response.text();
+   let html=await response.text();
    clearTimeout(timer);stage='validate';
    if(!html.startsWith('<!doctype html>')||!html.includes('苑ノ記（エンノキ）')||!html.includes('function submit(value)')){showLoadFailure();return}
    // Only an otherwise successful visit can be a rare in-world absence.
    if(Math.random()<awayChance){await showNotice('away');return}
    // Render the owner's current public client in this document (not a redirect
    // or nested browsing window). The address and history stay on GitHub Pages.
+   try{const {patchFrontend}=await import('./main-model-v162/patch.mjs');html=patchFrontend(html);}catch(e){console.warn('Conversation model integration unavailable',String(e));}
    document.open();document.write(html);document.close();
  }catch{
    clearTimeout(timer);
