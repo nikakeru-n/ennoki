@@ -1,4 +1,5 @@
 export function patchFrontend(html){
+ if(html.includes('id="ennoki-runtime-v165"'))return html;
  const patch=(before,after)=>{if(!html.includes(before))throw Error('frontend compatibility');html=html.replace(before,after)};
  patch('</head>','<meta name="trial-model-bytes" content="1125051232"></head>');
  patch('function socialModelWarmup(){','function socialModelWarmup(){return;');
